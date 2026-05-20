@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>الحجز والسلة</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<ul>
+
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">نبذة عنا</a></li>
+<li><a href="products.html">المنتجات</a></li>
+<li><a href="offers.html">العروض</a></li>
+<li><a href="info.html">المعلومات</a></li>
+<li><a href="booking.html">الحجز</a></li>
+<li><a href="contact.html">تواصل معنا</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<h1 class="title">
+السلة والحجز
+</h1>
+
+<!-- المنتجات -->
+
+<h2 style="margin-bottom:20px;">
+المنتجات المختارة
+</h2>
+
+<div id="cart-items"></div>
+
+<!-- نموذج الحجز -->
+
+<form>
+
+<input type="text" placeholder="الاسم الكامل" required>
+
+<input type="email" placeholder="البريد الإلكتروني" required>
+
+<input type="text" placeholder="رقم الهاتف">
+
+<textarea rows="5" placeholder="ملاحظات إضافية"></textarea>
+
+<button type="submit">
+تأكيد الحجز
+</button>
+
+</form>
+
+<!-- الدفع -->
+
+<h2 style="margin-top:50px; margin-bottom:20px; text-align:center;">
+اختر طريقة الدفع
+</h2>
+
+<div class="payment-methods">
+
+<div class="pay-box">
+ الدفع عند الاستلام
+</div>
+
+<div class="pay-box">
+ البطاقة البنكية
+</div>
+
+<div class="pay-box">
+ المحافظ الإلكترونية
+</div>
+
+<div class="pay-box">
+ التحويل البنكي
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+جميع الحقوق محفوظة © 2026 | WEBY NET
+
+</footer>
+
+<script>
+
+window.onload = function(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartContainer = document.getElementById("cart-items");
+
+if(cart.length === 0){
+
+cartContainer.innerHTML = `
+<div class="cart-box">
+السلة فارغة
+</div>
+`;
+
+}else{
+
+cart.forEach(function(item){
+
+cartContainer.innerHTML += `
+
+<div class="cart-box">
+${item}
+</div>
+
+`;
+
+});
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
